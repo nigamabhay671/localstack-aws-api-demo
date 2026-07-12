@@ -1,0 +1,137 @@
+@base = http://localhost:5000/api
+
+### ─── HEALTH ───────────────────────────────────────────────────────────────
+
+### Check full LocalStack health
+GET {{base}}/health/localstack
+
+### Check a specific service (secretsmanager | sqs | events)
+GET {{base}}/health/localstack/service/secretsmanager
+
+GET {{base}}/health/localstack/service/sqs
+
+GET {{base}}/health/localstack/service/events
+
+### ─── SECRETS MANAGER ────────────────────────────────────────────────────────
+
+### 1. Create a secret
+POST {{base}}/secrets
+Content-Type: application/json
+
+{
+  "secretName": "my-app/db-password",
+  "secretValue": "SuperSecret123!",
+  "description": "Database password for my-app"
+}
+
+### 2. Retrieve the secret (value displayed in response)
+GET {{base}}/secrets/my-app%2Fdb-password
+
+### 3. List all secrets
+GET {{base}}/secrets
+
+### 4. Update the secret value
+PUT {{base}}/secrets/my-app%2Fdb-password
+Content-Type: application/json
+
+{
+  "newValue": "UpdatedSecret456!"
+}
+
+### 5. Delete the secret
+DELETE {{base}}/secrets/my-app%2Fdb-password?forceDelete=true
+
+### ─── SQS ─────────────────────────────────────────────────────────────────────
+
+### 1. Create a standard queue
+POST {{base}}/sqs/queues
+Content-Type: application/json
+
+{
+  "queueName": "demo-queue",
+  "isFifo": false,
+  "visibilityTimeoutSeconds": 30,
+  "messageRetentionPeriodSeconds": 86400
+}
+
+### 2. List all queues
+GET {{base}}/sqs/queues
+
+### 3. Get queue info (paste the queueUrl from create response)
+GET {{base}}/sqs/queues/info?queueUrl=http://localhost:4566/000000000000/demo-queue
+
+### 4. Send a message
+POST {{base}}/sqs/messages
+Content-Type: application/json
+
+{
+  "queueUrl": "http://localhost:4566/000000000000/demo-queue",
+  "messageBody": "{\"event\":\"OrderPlaced\",\"orderId\":\"ORD-001\",\"amount\":99.99}"
+}
+
+### 5. Receive messages
+POST {{base}}/sqs/messages/receive
+Content-Type: application/json
+
+{
+  "queueUrl": "http://localhost:4566/000000000000/demo-queue",
+  "maxMessages": 5,
+  "waitTimeSeconds": 0
+}
+
+### 6. Delete a message (paste receiptHandle from receive response)
+DELETE {{base}}/sqs/messages
+Content-Type: application/json
+
+{
+  "queueUrl": "http://localhost:4566/000000000000/demo-queue",
+  "receiptHandle": "<paste-receipt-handle-here>"
+}
+
+### 7. Delete the queue
+DELETE {{base}}/sqs/queues?queueUrl=http://localhost:4566/000000000000/demo-queue
+
+### ─── EVENTBRIDGE ─────────────────────────────────────────────────────────────
+
+### 1. Create a custom event bus
+POST {{base}}/eventbridge/buses
+Content-Type: application/json
+
+{
+  "eventBusName": "my-app-bus"
+}
+
+### 2. List all event buses
+GET {{base}}/eventbridge/buses
+
+### 3. Create a rule on the bus
+PUT {{base}}/eventbridge/rules
+Content-Type: application/json
+
+{
+  "ruleName": "order-placed-rule",
+  "eventBusName": "my-app-bus",
+  "eventPattern": "{\"source\":[\"my.app\"],\"detail-type\":[\"OrderPlaced\"]}",
+  "description": "Matches all OrderPlaced events from my.app",
+  "state": "ENABLED"
+}
+
+### 4. Publish an event to the bus
+POST {{base}}/eventbridge/events
+Content-Type: application/json
+
+{
+  "eventBusName": "my-app-bus",
+  "source": "my.app",
+  "detailType": "OrderPlaced",
+  "detail": "{\"orderId\":\"ORD-001\",\"customerId\":\"CUST-42\",\"amount\":149.99}"
+}
+
+### 5. List rules on the bus
+GET {{base}}/eventbridge/buses/my-app-bus/rules
+
+### 6. Delete a rule
+DELETE {{base}}/eventbridge/buses/my-app-bus/rules/order-placed-rule
+
+### 7. Delete the event bus
+DELETE {{base}}/eventbridge/buses/my-app-bus

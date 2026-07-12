@@ -1,0 +1,87 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>LocalStackApp</RootNamespace>
+    <AssemblyName>LocalStackApp</AssemblyName>
+    <Optimize>false</Optimize>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include=".github\workflows\dotnet.yml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Already implemented -->
+    <PackageReference Include="AWSSDK.SecretsManager" Version="3.7.*" />
+    <PackageReference Include="AWSSDK.SQS" Version="3.7.*" />
+    <PackageReference Include="AWSSDK.EventBridge" Version="3.7.*" />
+    <PackageReference Include="AWSSDK.Extensions.NETCore.Setup" Version="3.7.*" />
+
+    <!-- Storage -->
+    <PackageReference Include="AWSSDK.S3" Version="3.7.*" />
+    <PackageReference Include="AWSSDK.DynamoDBv2" Version="3.7.*" />
+    <PackageReference Include="AWSSDK.S3Control" Version="3.7.*" />
+
+    <!-- Messaging -->
+    <PackageReference Include="AWSSDK.SimpleNotificationService" Version="3.7.*" />
+    <PackageReference Include="AWSSDK.Kinesis" Version="3.7.*" />
+    <PackageReference Include="AWSSDK.KinesisFirehose" Version="3.7.*" />
+
+    <!-- Compute -->
+    <PackageReference Include="AWSSDK.Lambda" Version="3.7.*" />
+    <PackageReference Include="AWSSDK.StepFunctions" Version="3.7.*" />
+
+    <!-- Security -->
+    <PackageReference Include="AWSSDK.KeyManagementService" Version="3.7.*" />
+    <PackageReference Include="AWSSDK.IdentityManagement" Version="3.7.*" />
+    <PackageReference Include="AWSSDK.SecurityToken" Version="3.7.*" />
+    <PackageReference Include="AWSSDK.CertificateManager" Version="3.7.*" />
+
+    <!-- Monitoring -->
+    <PackageReference Include="AWSSDK.CloudWatch" Version="3.7.*" />
+    <PackageReference Include="AWSSDK.CloudWatchLogs" Version="3.7.*" />
+
+    <!-- Configuration -->
+    <PackageReference Include="AWSSDK.SimpleSystemsManagement" Version="3.7.*" />
+    <PackageReference Include="AWSSDK.ConfigService" Version="3.7.*" />
+
+    <!-- Email -->
+    <PackageReference Include="AWSSDK.SimpleEmail" Version="3.7.*" />
+
+    <!-- API Management -->
+    <PackageReference Include="AWSSDK.APIGateway" Version="3.7.*" />
+
+    <!-- Infrastructure -->
+    <PackageReference Include="AWSSDK.CloudFormation" Version="3.7.*" />
+    <PackageReference Include="AWSSDK.EC2" Version="3.7.*" />
+
+    <!-- Databases -->
+    <PackageReference Include="AWSSDK.Redshift" Version="3.7.*" />
+    <PackageReference Include="AWSSDK.Elasticsearch" Version="3.7.*" />
+    <PackageReference Include="AWSSDK.OpenSearchService" Version="3.7.*" />
+
+    <!-- Networking -->
+    <PackageReference Include="AWSSDK.Route53" Version="3.7.*" />
+    <PackageReference Include="AWSSDK.Route53Resolver" Version="3.7.*" />
+
+    <!-- Resource Management -->
+    <PackageReference Include="AWSSDK.ResourceGroups" Version="3.7.*" />
+    <PackageReference Include="AWSSDK.ResourceGroupsTaggingAPI" Version="3.7.*" />
+
+    <!-- Scheduling -->
+    <PackageReference Include="AWSSDK.Scheduler" Version="3.7.*" />
+
+    <!-- Other -->
+    <PackageReference Include="AWSSDK.TranscribeService" Version="3.7.*" />
+    <PackageReference Include="AWSSDK.SimpleWorkflow" Version="3.7.*" />
+    <PackageReference Include="AWSSDK.AWSSupport" Version="3.7.*" />
+
+    <!-- OpenAPI UI -->
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.*" />
+    <PackageReference Include="Scalar.AspNetCore" Version="2.*" />
+  </ItemGroup>
+
+</Project>

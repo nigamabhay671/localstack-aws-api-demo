@@ -1,0 +1,49 @@
+# Visual Studio / .NET
+.vs/
+bin/
+obj/
+TestResults/
+*.user
+*.suo
+*.userosscache
+*.userprefs
+*.pidb
+*.svclog
+*.log
+
+# Rider
+.idea/
+
+# Build results
+/publish/
+*.ilk
+*.meta
+*.nupkg
+*.snk
+
+# NuGet
+.nuget/
+packages/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Azure Functions local settings
+local.settings.json
+
+# User-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Rider and Resharper
+_ReSharper*/
+*.DotSettings.user
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
