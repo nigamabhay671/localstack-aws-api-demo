@@ -6,7 +6,6 @@
 ![AWS](https://img.shields.io/badge/AWS-LocalStack-orange)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-blue)
-
 [![.NET CI](https://github.com/nigamabhay671/localstack-aws-api-demo/actions/workflows/dotnet.yml/badge.svg)](https://github.com/nigamabhay671/localstack-aws-api-demo/actions/workflows/dotnet.yml)
 
 ---
